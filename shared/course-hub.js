@@ -55,6 +55,13 @@ function renderBotonesActividad(actividad, intentos) {
 }
 function renderActividades(actividades) {
   const actividadesOrdenadas = [...actividades].sort((primera, segunda) => {
+    const primeraApe = primera.tema === 'ape';
+    const segundaApe = segunda.tema === 'ape';
+    if (primeraApe !== segundaApe) return primeraApe ? -1 : 1;
+    if (primeraApe && segundaApe) {
+      const orden = (Number(primera.orden) || 0) - (Number(segunda.orden) || 0);
+      if (orden !== 0) return orden;
+    }
     const fechaPrimera = Date.parse(primera.fecha_creacion || "") || 0;
     const fechaSegunda = Date.parse(segunda.fecha_creacion || "") || 0;
     if (fechaPrimera !== fechaSegunda) return fechaSegunda - fechaPrimera;

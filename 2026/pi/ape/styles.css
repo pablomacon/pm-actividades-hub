@@ -1,0 +1,14 @@
+.ape-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+.ape-tabs button[aria-pressed="true"] { background: #123c6b; color: white; }
+.ape-card { background: white; border: 1px solid #c9d4df; border-radius: .75rem; margin: 1rem 0; padding: 1.25rem; }
+.ape-card h2 { margin-top: 0; }
+.ape-card .consigna { white-space: pre-wrap; line-height: 1.55; }
+.ape-card label { display: block; margin: .5rem 0; }
+.ape-card textarea { box-sizing: border-box; display: block; width: 100%; min-height: 12rem; font-family: monospace; }
+.ape-card textarea.explicacion { min-height: 5rem; font-family: inherit; }
+.ape-card details { margin: 1rem 0; }
+.ape-card button, .ape-tabs button { cursor: pointer; padding: .65rem 1rem; }
+.ape-result { padding: .5rem 0; font-weight: 600; }
+.ape-code { overflow-x: auto; padding: 1rem; background: #edf2f7; border: 1px solid #c9d4df; border-radius: .5rem; font-size: 1rem; line-height: 1.55; tab-size: 4; }
+.ape-code code { font-family: Consolas, 'Courier New', monospace; white-space: pre; }
+.ape-card label code { font-family: Consolas, 'Courier New', monospace; }
