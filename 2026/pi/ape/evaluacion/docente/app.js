@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const esc = x => String(x ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   let idToken;
-  async function post(body) { const r = await fetch(`${window.PM_SHARED_CONFIG.apiBaseUrl}/docente/evaluacion-ape`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken }) }); const d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.message || 'Error al consultar.'); return d; }
+  async function post(body) { const r = await fetch(`${window.PM_SHARED_CONFIG.apiBaseUrl}/ape`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken, tipoEvaluacion: 'docente' }) }); const d = await r.json().catch(() => ({})); if (!r.ok || !d.ok) throw new Error(d.message || 'Error al consultar.'); return d; }
   async function cargar() {
     const data = await post({ accion: 'listar' }); $('estado').textContent = `${data.intentos.length} intento(s).`;
     $('banco').innerHTML = `<details><summary>Ver consignas y claves docentes</summary>${data.banco.map(q => `<article class="ape-card"><h2>${esc(q.identificador)} · ${esc(q.datos.titulo)}</h2><p class="consigna">${esc(q.datos.consigna)}</p>${q.datos.codigoEjemplo ? `<pre class="ape-code"><code>${esc(q.datos.codigoEjemplo)}</code></pre>` : ''}${q.formato === 'opcion' ? `<ol type="A">${q.datos.opciones.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p>Correcta: ${esc(String.fromCharCode(65 + q.datos.clave))}</p>` : ''}</article>`).join('')}</details>`;

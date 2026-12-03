@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const esc = x => String(x ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   async function post(body) {
-    const r = await fetch(`${window.PM_SHARED_CONFIG.apiBaseUrl}/evaluacion-ape`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, sessionToken: token }) });
+    const r = await fetch(`${window.PM_SHARED_CONFIG.apiBaseUrl}/ape`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, sessionToken: token, tipoEvaluacion: 'estudiante' }) });
     const data = await r.json().catch(() => ({})); if (!r.ok || !data.ok) throw new Error(data.message || 'No se pudo completar la operación.'); return data;
   }
   function render(items, respuestas) {
