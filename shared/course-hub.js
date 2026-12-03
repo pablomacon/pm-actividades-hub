@@ -4,6 +4,7 @@ const contenedor = document.getElementById("actividadesContainer");
 const loginStatus = document.getElementById("loginStatus");
 const logoutBtn = document.getElementById("logoutBtn");
 let idToken = sessionStorage.getItem("pm_id_token");
+let grupoSesion = "";
 
 function escapeHtml(value) { return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
 function getSafeActivityUrl(value) {
@@ -40,6 +41,7 @@ async function cargarActividades() {
     const res = await fetch(`${API}/actividades/estudiante`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ idToken, anio: 2026, asignatura: window.APP_CONFIG.asignatura }) });
     const data = await res.json();
     if (!data.ok) throw new Error(data.message || "No se pudo validar el acceso.");
+    grupoSesion = String(data.estudiante?.grupo || "").toLowerCase();
     loginBox.style.display = "none"; contenedor.style.display = "grid"; renderActividades(data.actividades);
   } catch (error) {
     console.error(error); sessionStorage.removeItem("pm_id_token"); idToken = null;
@@ -69,6 +71,11 @@ function renderActividades(actividades) {
   });
 
   contenedor.innerHTML = actividadesOrdenadas.map((actividad) => {
+    if (actividad.slug === "ape-evaluacion-1mg-2026") {
+      const urlActividad = getSafeActivityUrl(actividad.url);
+      const urlDestino = grupoSesion === "profesor" && urlActividad !== "#" ? new URL("docente/", urlActividad).href : urlActividad;
+      return `<article class="card card-pendiente"><h3>${escapeHtml(actividad.titulo)}</h3><p>${escapeHtml(actividad.descripcion)}</p><p>Un único intento.</p><a href="${urlDestino}" class="btn">${grupoSesion === "profesor" ? "Revisar evaluación" : "Entrar"}</a></article>`;
+    }
     const entregasTotales = Number(actividad.entregas_totales || 0);
     if (entregasTotales > 0) {
       const entregasRealizadas = Number(actividad.entregas_realizadas || 0);
